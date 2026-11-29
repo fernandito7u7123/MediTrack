@@ -1,0 +1,3 @@
+# Configurar en Cloudflare; nunca publicar valores reales.
+SITE_ACCESS="CONFIGURAR_ACCESO_SERVICIO_SITES"
+TELEGRAM_WEBHOOK_SECRET="MISMO_SECRETO_QUE_EN_EL_ORIGEN"

@@ -1,0 +1,1 @@
+import type {Metadata} from 'next';import './globals.css';import './health-theme.css';export const metadata:Metadata={title:'MEDI TRACK · Trujillo',description:'Monitoreo de condiciones de medicamentos y alertas.'};export default function Layout({children}:{children:React.ReactNode}){return <html lang="es"><body>{children}</body></html>}

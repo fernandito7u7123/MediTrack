@@ -1,0 +1,7 @@
+# Copiar como .dev.vars solo para desarrollo local.
+# Configurar estos valores como secretos del servidor en producción.
+DEVICE_API_KEY="CONFIGURAR_CLAVE_DISPOSITIVO"
+TELEGRAM_BOT_TOKEN="CONFIGURAR_TOKEN_BOT"
+TELEGRAM_WEBHOOK_SECRET="CONFIGURAR_SECRETO_WEBHOOK"
+TELEGRAM_SETUP_SECRET="CONFIGURAR_SECRETO_INSTALACION"
+ADMIN_EMAILS="seedy@sites.test"

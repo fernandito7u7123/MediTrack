@@ -1,0 +1,24 @@
+# Credenciales y configuración local
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+**/acceso_privado.h
+*.pem
+*.key
+# Dependencias y archivos generados
+**/node_modules/
+**/dist/
+**/.next/
+**/.vinext/
+**/.wrangler/
+**/.sites-runtime/
+**/*.tsbuildinfo
+**/public/medi-ai-worker.js
+**/coverage/
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db

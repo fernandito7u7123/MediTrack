@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {answerTopic,basicTopic,restricted} from './assistant-knowledge.ts';
+const now=Date.parse('2026-11-19T15:00:00Z');
+const row=(source,temperature,time='2026-11-19T14:00:00Z')=>({source,temperature,time,humidity:55,box:'CERRADA',movement:'NORMAL'});
+const data={settings:{min:15,max:25,delay:30,confirmed:false,telegramEnabled:true},services:{telegram:true},readings:[row('live',20),row('live',28),row('demo',99)],events:[]};
+test('no mezcla demostración con lecturas reales',()=>{const result=answerTopic('temperature',data,'live','',now);assert.match(result,/1 de 2 lecturas/);assert.match(result,/promedio: 24.0/);assert.doesNotMatch(result,/99.0/);assert.match(result,/dato antiguo/)});
+test('declara ausencia de datos y no inventa valores',()=>{const result=answerTopic('summary',{...data,readings:[]},'live','',now);assert.match(result,/No hay lecturas/);assert.doesNotMatch(result,/20.0/)});
+test('identifica demostración explícitamente',()=>assert.match(answerTopic('temperature',data,'demo','',now),/DEMOSTRACIÓN/));
+test('el día empieza a medianoche de Lima',()=>{const d={...data,readings:[row('live',18,'2026-11-19T04:59:59Z'),row('live',22,'2026-11-19T05:00:00Z')]};assert.match(answerTopic('temperature',d,'live','hoy',now),/0 de 1 lecturas/)});
+test('no presenta recuento de lecturas como incidentes',()=>assert.match(answerTopic('movement',data,'live','',now),/Varias lecturas pueden pertenecer al mismo incidente/));
+test('fuera de alcance y preguntas médicas',()=>{assert.equal(basicTopic('Escribe un poema de fútbol'),null);assert.equal(restricted('¿Qué dosis debo tomar?'),true);assert.equal(basicTopic('¿Cómo calibro el MPU6050?'),'calibration')});
+test('no afirma consultar un período no soportado',()=>assert.match(answerTopic('summary',data,'live','resume el mes',now),/no puedo asegurar/));
